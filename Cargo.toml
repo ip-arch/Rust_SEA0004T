@@ -1,0 +1,90 @@
+[package]
+name = "sea0004t"
+version = "0.1.0"
+edition = "2024"
+license = "GPL-3.0-or-later"
+
+# src/lib.rs        ... SEA0004T ボードのライブラリ (BSP)
+# src/bin/NAME.rs   ... 各レッスンのプログラム。 cargo run --bin NAME で実行する
+
+[lib]
+test = false
+bench = false
+
+[[bin]]
+name = "lesson_01"
+path = "src/bin/lesson_01.rs"
+test = false
+bench = false
+
+[[bin]]
+name = "lesson_02"
+path = "src/bin/lesson_02.rs"
+test = false
+bench = false
+
+[[bin]]
+name = "lesson_02_1"
+path = "src/bin/lesson_02_1.rs"
+test = false
+bench = false
+
+[[bin]]
+name = "lesson_05"
+path = "src/bin/lesson_05.rs"
+test = false
+bench = false
+
+[[bin]]
+name = "lesson_06"
+path = "src/bin/lesson_06.rs"
+test = false
+bench = false
+
+[[bin]]
+name = "lesson_10"
+path = "src/bin/lesson_10.rs"
+test = false
+bench = false
+
+[[bin]]
+name = "lesson_11"
+path = "src/bin/lesson_11.rs"
+test = false
+bench = false
+
+[[bin]]
+name = "lesson_03"
+path = "src/bin/lesson_03.rs"
+test = false
+bench = false
+
+[[bin]]
+name = "lesson_04"
+path = "src/bin/lesson_04.rs"
+test = false
+bench = false
+
+[dependencies]
+panic-halt = "1.0.0"
+ufmt = "0.2.0"
+embedded-hal = "1.0"
+
+[dependencies.arduino-hal]
+git = "https://github.com/rahix/avr-hal"
+rev = "0bbec46f7cfee8542f89f0257619d76cddbf835b"
+features = ["arduino-uno"]
+
+# AVR はプログラムメモリが小さいので、サイズ優先でビルドする
+[profile.dev]
+panic = "abort"
+lto = true
+opt-level = "s"
+debug = false
+
+[profile.release]
+panic = "abort"
+codegen-units = 1
+lto = true
+opt-level = "s"
+debug = false

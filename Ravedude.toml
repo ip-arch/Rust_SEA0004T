@@ -1,0 +1,12 @@
+[general]
+board = "uno"
+
+# SEA0004T の USB シリアルは CH340 なので、ポートは自動検出されない。
+# 次のどちらかで COM 番号を指定する。
+#   (1) cargo run --bin lesson_03 -- -P COM5
+#   (2) 環境変数 RAVEDUDE_PORT に COM5 を設定する (setx のあとは VS Code を再起動)
+# port = "COM5"
+
+# 書き込み後にシリアルコンソールを開く (Ctrl+C で終了。終了してから次の cargo run を行う)
+open-console = true
+serial-baudrate = 115200
