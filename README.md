@@ -55,13 +55,17 @@ cargo run --bin work_mytest -- -P COM5
 | `i2c_write` / `i2c_read` / `i2c_write_read` | `board.i2c_write(addr, &[..])` など (成功なら true) |
 | `lcd_init()` ほか `lcd_*` | `board.lcd_init()` ほか `board.lcd_*` |
 | `printf` / `puts` | `println!(board, "...", 値)` |
+| `snprintf` + `lcd_print_at` | `lcd_printf!(board, 列, 行, "...", 値)` |
+| `sea_fixed_str(buf, n, 値, 桁)` | `fixed(値, 桁)` を `{}` で表示 (例: `fixed(243, 1)` → `24.3`) |
+| `bh1750_init()` / `bh1750_read_lux()` | `board.bh1750_init()` / `bh1750_read_lux()` |
+| `dht20_init()` / `dht20_read(&t, &h)` | `board.dht20_init()` / `dht20_read(&mut t, &mut h)` (成功なら 0) |
 | `delay_ms(ms)` / `sea_map(...)` | `delay_ms(ms)` / `map(...)` |
 
 `printf` と違い、`println!` では小数 (`f32`、`f64`) を表示できません。C 版と同じ固定小数点 (温度×10 など) で扱います。
 
 ## まだ入っていないもの
 
-`millis`/`micros`、サーボ、ブザー、超音波、赤外線リモコン、温湿度 (DHT20)、照度 (BH1750)、加速度 (LSM6DS3)、音センサのデジタル入力。
+`millis`/`micros`、サーボ、ブザー、超音波、赤外線リモコン、加速度 (LSM6DS3)、音センサのデジタル入力。
 レッスンを移植するときに `lib.rs` へ追加します。
 
 ## 注意
